@@ -4,7 +4,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --color-blueprint-bg: #4322b7; /* Slightly muted purple blueprint base */
+  --color-blueprint-bg: #1e40af; /* Deep Blue, tweak to match design */
   --color-blueprint-grid: rgba(255, 255, 255, 0.15);
   --color-blueprint-text: #ffffff;
   --color-blueprint-accent: #60a5fa; /* Lighter blue for highlights */

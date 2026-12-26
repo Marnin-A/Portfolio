@@ -17,7 +17,7 @@ export default function MobileNav() {
   const pathname = usePathname();
 
   return (
-    <nav className="fixed bottom-4 left-4 right-4 z-50 md:hidden">
+    <nav aria-label="Main navigation" className="fixed bottom-4 left-4 right-4 z-50 md:hidden">
       <div className="flex justify-around items-center p-2 bg-[#1e40af]/90 backdrop-blur-xl border border-blue-400/30 rounded-2xl shadow-lg shadow-blue-900/50">
         {navItems.map((item) => {
           const isActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(`${item.href}/`));
@@ -27,6 +27,7 @@ export default function MobileNav() {
             <Link
               key={item.href}
               href={item.href}
+              aria-label={item.name}
               aria-current={isActive ? "page" : undefined}
               className={cn(
                 "relative flex flex-col items-center justify-center flex-1 min-w-0 min-h-12 gap-1 rounded-xl focus-visible:outline-2 focus-visible:outline-white transition-all duration-300",
@@ -36,7 +37,7 @@ export default function MobileNav() {
               )}
             >
               <Icon size={20} strokeWidth={1.5} aria-hidden="true" />
-              <span className="text-[10px] leading-tight">{item.name}</span>
+              <span aria-hidden="true" className="text-[10px] leading-tight">{item.name}</span>
             </Link>
           );
         })}
