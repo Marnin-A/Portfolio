@@ -48,8 +48,8 @@ export default function ExperienceCard({ experience, index }: ExperienceCardProp
             <div className="pt-2">
                <ul className="list-none space-y-1">
                  {experience.description.map((item, i) => (
-                   <li key={i} className="text-blue-100/70 text-sm flex items-start gap-2">
-                     <span className="text-blue-500 mt-1">▹</span>
+                   <li key={i} className="text-blue-100 text-sm leading-relaxed flex items-start gap-2">
+                     <span className="text-blue-200 mt-1">▹</span>
                      {item}
                    </li>
                  ))}

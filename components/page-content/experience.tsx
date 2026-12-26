@@ -17,8 +17,8 @@ export default function ExperienceContent() {
           Career Blueprint
         </h1>
         <div className="flex justify-between items-end mt-2">
-          <p className="text-xs font-mono text-blue-400">CONTACT: MARNIN AUDU</p>
-          <div className="text-xs font-mono text-blue-400 border border-blue-500/30 px-2 py-1">
+          <p className="text-xs font-mono text-blue-200">CONTACT: MARNIN AUDU</p>
+          <div className="text-xs font-mono text-blue-200 border border-blue-500/30 px-2 py-1">
             SCALE 1:1 REV A
           </div>
         </div>
@@ -44,10 +44,10 @@ export default function ExperienceContent() {
                  AIR FORCE INSTITUTE OF TECHNOLOGY KADUNA
                </h3>
                <div className="text-blue-200 font-mono text-sm mb-1">
-                 BACHELOR'S, COMPUTER SCIENCE
+                 BSc COMPUTER SCIENCE
                </div>
-               <div className="text-blue-400/60 font-mono text-xs">
-                 (2021-2024) • GPA: 4.4
+               <div className="text-blue-100 font-mono text-xs">
+                 (2021-2024) • CGPA: 4.40/5.00
                </div>
             </BlueprintCard>
             

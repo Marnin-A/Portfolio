@@ -48,7 +48,7 @@ export default function ProjectsContent() {
         <div className="min-h-screen py-8 md:py-0 md:h-screen w-full flex flex-col md:flex-row overflow-hidden bg-[#0f172a] pb-24 pt-0 md:pb-0">
             
             {/* Left Column: Preview Area (60%) */}
-            <div className="w-full md:w-[60%] h-[40vh] md:h-full relative overflow-hidden bg-[#1e40af]/10 border-r border-blue-500/20">
+            <div className="w-full md:w-[60%] min-h-[420px] h-[55vh] md:h-full relative overflow-hidden bg-[#1e40af]/10 border-r border-blue-500/20">
                 <AnimatePresence mode="wait">
                     <motion.div
                         key={activeProject.id}
@@ -68,16 +68,16 @@ export default function ProjectsContent() {
                         <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a] via-[#0f172a]/40 to-transparent"></div>
                         
                         {/* Content Overlay */}
-                        <div className="absolute bottom-0 left-0 right-0 p-6 md:p-16 z-10 pl-6 md:pl-32"> {/* Increased padding for sidebar */}
+                        <div className="absolute bottom-0 left-0 right-0 p-6 md:p-16 z-10 pl-6 md:pl-28"> {/* Increased padding for sidebar */}
                             <motion.div
                                 initial={{ y: 20, opacity: 0 }}
                                 animate={{ y: 0, opacity: 1 }}
                                 transition={{ delay: 0.2 }}
                             >
-                                <div className="text-blue-400 font-mono text-xs mb-2 tracking-widest uppercase">
+                                <div className="text-blue-200 font-mono text-xs mb-2 tracking-widest uppercase">
                                     Project Details // {activeProject.category}
                                 </div>
-                                <h2 className="text-2xl md:text-5xl font-bold text-white mb-2 md:mb-4 tracking-tight flex items-center gap-4">
+                                <h2 className="text-2xl md:text-4xl font-bold text-white mb-2 md:mb-4 tracking-tight flex items-center gap-4">
                                     {activeProject.title}
                                     {activeProject.maintenance && (
                                         <motion.span 
@@ -90,13 +90,13 @@ export default function ProjectsContent() {
                                         </motion.span>
                                     )}
                                 </h2>
-                                <p className="text-blue-100/80 max-w-xl text-sm md:text-base leading-relaxed mb-6">
+                                <p className="text-blue-100 max-w-xl text-sm md:text-base leading-relaxed mb-6">
                                     {activeProject.description}
                                 </p>
                                 
                                 <div className="flex flex-wrap gap-2">
                                     {activeProject.stack.map((tech) => (
-                                        <span key={tech} className="px-3 py-1 border border-blue-500/30 rounded-full text-[10px] md:text-xs text-blue-300 bg-blue-900/20 backdrop-blur-sm uppercase tracking-wider">
+                                        <span key={tech} className="px-3 py-1 border border-blue-500/30 rounded-full text-[10px] md:text-xs text-blue-100 bg-blue-900/20 backdrop-blur-sm uppercase tracking-wider">
                                             {tech}
                                         </span>
                                     ))}
@@ -140,8 +140,10 @@ export default function ProjectsContent() {
                         <div className="flex flex-col">
                         {projects.map((project) => (
                             <Link
-                                href={project.website}
-                                target="_blank"
+                                href={project.caseStudy ? `/projects/${project.caseStudy}` : project.website}
+                                target={project.caseStudy ? undefined : "_blank"}
+                                rel={project.caseStudy ? undefined : "noopener noreferrer"}
+                                onFocus={() => setActiveId(project.id)}
                                 key={project.id}
                                 onClick={() => setActiveId(project.id)}
                                 onMouseEnter={() => setActiveId(project.id)}
@@ -150,8 +152,8 @@ export default function ProjectsContent() {
                                 }`}
                             >
                                 <div className="flex justify-between items-center relative z-10">
-                                    <h3 className={`text-xl md:text-2xl font-bold transition-colors duration-300 flex items-center gap-2 ${
-                                        activeId === project.id ? "text-white" : "text-blue-300/50 group-hover:text-blue-200"
+                                    <h3 className={`text-base md:text-xl font-bold transition-colors duration-300 flex items-center gap-2 ${
+                                        activeId === project.id ? "text-white" : "text-blue-100/85 group-hover:text-white"
                                     }`}>
                                         {project.title.toLowerCase()}
                                         {project.maintenance && (
@@ -169,7 +171,7 @@ export default function ProjectsContent() {
                                     
                                     <div className="flex items-center gap-4">
                                         <span className={`text-xs font-mono transition-colors duration-300 hidden md:block ${
-                                            activeId === project.id ? "text-blue-400" : "text-blue-500/30"
+                                            activeId === project.id ? "text-blue-100" : "text-blue-200/85"
                                         }`}>
                                             {project.category}
                                         </span>
@@ -178,7 +180,7 @@ export default function ProjectsContent() {
                                             className={`transition-all duration-300 ${
                                                 activeId === project.id 
                                                 ? "text-blue-400 opacity-100 translate-x-0" 
-                                                : "text-blue-500/30 opacity-0 -translate-x-4 group-hover:opacity-50"
+                                                : "text-blue-200 opacity-0 -translate-x-4 group-hover:opacity-50"
                                             }`} 
                                         />
                                     </div>

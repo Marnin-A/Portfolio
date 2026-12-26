@@ -17,8 +17,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Marnin Audu | Frontend Developer",
-  description: "Portfolio of Marnin Audu - Frontend Developer & Software Engineer",
+  title: "Marnin Audu | Software & Platform Engineer",
+  description: "Marnin Audu — software and platform engineering, deployment automation, reliable systems and applied computing research.",
 };
 
 export default function RootLayout({

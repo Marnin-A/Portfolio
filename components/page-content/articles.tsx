@@ -23,7 +23,7 @@ export default function ArticlesContent() {
           Technical Logs (Articles)
         </h1>
         <div className="flex justify-between items-end mt-2">
-          <p className="text-xs font-mono text-blue-400">DATABASE: PUBLIC RECORDS</p>
+          <p className="text-xs font-mono text-blue-200">DATABASE: PUBLIC RECORDS</p>
           <div className="text-xs font-mono text-blue-400 border border-blue-500/30 px-2 py-1">
             ARCHIVE V1.0
           </div>
@@ -88,21 +88,17 @@ export default function ArticlesContent() {
             <div className="mb-4 p-4 border border-blue-500/20 rounded-full bg-blue-900/10">
               <FileText className="w-12 h-12 text-blue-500/50" />
             </div>
-            <h3 className="text-xl font-mono text-blue-300 tracking-tighter uppercase mb-2">No Records Found</h3>
-            <p className="text-sm text-blue-400/60 font-mono max-w-xs text-center px-4">
-              Database is currently offline or no public logs are available at this time.
+            <h3 className="text-xl font-mono text-blue-300 tracking-tighter uppercase mb-2">Articles in preparation</h3>
+            <p className="text-sm text-blue-100 font-mono max-w-xs text-center px-4">
+              I’m preparing technical write-ups on release engineering, infrastructure, observability and systems reliability. No articles have been published here yet.
             </p>
-            <div className="mt-8 flex items-center gap-2">
-              <div className="w-2 h-2 bg-blue-500 animate-pulse rounded-full"></div>
-              <span className="text-[10px] font-mono text-blue-500/40 uppercase tracking-widest">Scanning Network...</span>
-            </div>
           </motion.div>
         )}
       </div>
       
       {/* Visual Footer */}
       <div className="mt-12 border-t border-blue-500/20 pt-4 text-center">
-         <p className="text-[10px] text-blue-500/40 font-mono uppercase tracking-[0.3em]">End of Records</p>
+         <p className="text-[10px] text-blue-200 font-mono uppercase tracking-[0.3em]">End of Records</p>
       </div>
 
     </div>

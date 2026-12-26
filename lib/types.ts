@@ -20,6 +20,7 @@ export interface Project {
   icon: any;
   website: string;
   maintenance?: boolean;
+  caseStudy?: string;
 }
 
 export interface Article {

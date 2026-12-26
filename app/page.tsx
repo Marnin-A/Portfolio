@@ -2,16 +2,20 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Github, Linkedin, Mail, Twitter } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Twitter } from "lucide-react";
+import Link from "next/link";
+import BlueprintCard from "@/components/ui/BlueprintCard";
+import { caseStudies } from "@/lib/case-studies";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center p-4 md:pl-24 pb-24 md:pb-4 relative z-0">
+    <>
+    <div className="flex min-h-screen flex-col items-center justify-center p-4 md:pl-24 pb-24 lg:pb-4 relative z-0">
       <motion.div
         initial={{ opacity: 0, scale: 0.98 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.7 }}
-        className="w-full max-w-5xl aspect-[4/5] md:aspect-video relative"
+        className="w-full max-w-5xl min-h-[450px] aspect-[4/5] lg:aspect-video relative"
       >
         {/* Main Blueprint Container */}
         <div className="absolute inset-0 border-2 border-white/20 rounded-3xl bg-[#1e40af]/10 backdrop-blur-sm overflow-hidden">
@@ -19,17 +23,17 @@ export default function Home() {
            <div className="absolute inset-3 border border-blue-400/30 rounded-2xl"></div>
            
            {/* Top Info Tag */}
-           <div className="absolute hidden sm:block top-8 left-1/2 -translate-x-1/2 flex flex-col items-start border-l border-blue-400/50 pl-2">
+           <div className="absolute hidden lg:block top-8 left-1/2 -translate-x-1/2 flex flex-col items-start border-l border-blue-400/50 pl-2">
               <span className="text-[10px] font-mono text-white/80">100</span>
-              <div className="text-xs font-bold text-white tracking-widest">WHATBYTES</div>
-              <div className="text-[10px] text-blue-300">Nov 2024-Present</div>
-              <div className="text-[10px] text-white/80">SOFTWARE DEVELOPER</div>
+              <div className="text-xs font-bold text-white tracking-widest">NEXDISCOVERY</div>
+              <div className="text-[10px] text-blue-100">Mar 2026 – Present</div>
+              <div className="text-[10px] text-white/80">SOFTWARE ENGINEER (CONTRACT)</div>
            </div>
 
            {/* Content Area */}
-           <div className="relative h-full flex flex-col md:flex-row items-center justify-center p-6 md:pl-24 md:pr-12 md:pl-32 gap-8 md:gap-12 overflow-visible">
+           <div className="relative h-full flex flex-col lg:flex-row items-center justify-center p-6 lg:pr-12 lg:pl-24 gap-8 lg:gap-12 overflow-visible">
               
-              <div className="flex flex-col md:flex-row items-center gap-8 md:gap-12">
+              <div className="flex flex-col lg:flex-row items-center gap-6 lg:gap-12">
                  {/* Profile Picture with Dimensions */}
                  <div className="relative">
                     {/* Top Dim */}
@@ -50,47 +54,45 @@ export default function Home() {
                        <div className="bg-[#1e40af] px-2 text-[10px] text-white">100</div>
                     </div>
 
-                    <div className="relative w-32 h-32 md:w-56 md:h-56 border-2 border-white/80 rounded-2xl overflow-hidden shadow-[0_0_30px_rgba(255,255,255,0.1)]">
+                    <div className="relative w-32 h-32 lg:w-56 lg:h-56 border-2 border-white/80 rounded-2xl overflow-hidden shadow-[0_0_30px_rgba(255,255,255,0.1)]">
                        {/* Corner Brackets */}
                        <div className="absolute top-2 left-2 w-4 h-4 border-l-2 border-t-2 border-white"></div>
                        <div className="absolute top-2 right-2 w-4 h-4 border-r-2 border-t-2 border-white"></div>
                        <div className="absolute bottom-2 left-2 w-4 h-4 border-l-2 border-b-2 border-white"></div>
                        <div className="absolute bottom-2 right-2 w-4 h-4 border-r-2 border-b-2 border-white"></div>
                        
-                       {/* Center Focus */}
-                       <div className="absolute inset-0 flex items-center justify-center opacity-30">
-                          <div className="w-24 h-24 border border-white rounded-full"></div>
-                       </div>
                        
                        <Image 
-                         src="/profile.png" 
-                         alt="Marnin Audu" 
+                         src="/images/marnin-studio-symbol-ivory.svg"
+                         alt="Marnin Studio Calibration Mark"
                          fill 
-                         className="object-cover ml-[1%] mt-[1%]" 
+                         unoptimized
+                         className="object-contain p-5 md:p-9"
                        />
                     </div>
                  </div>
 
                   {/* Text Content */}
-                 <div className="space-y-1 text-center md:text-left">
-                    <h1 className="text-4xl md:text-7xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-blue-200" style={{ fontFamily: "Arial, sans-serif" }}>
+                 <div className="space-y-1 text-center lg:text-left">
+                    <h1 className="text-4xl lg:text-5xl xl:text-7xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-blue-200" style={{ fontFamily: "Arial, sans-serif" }}>
                       MARNIN AUDU
                     </h1>
-                    <h2 className="text-lg md:text-2xl text-white tracking-[0.2em] font-light">
-                      SOFTWARE ENGINEER
+                    <h2 className="text-base lg:text-xl xl:text-2xl text-white tracking-[0.15em] font-light">
+                      SOFTWARE & PLATFORM ENGINEER
                     </h2>
                     
-                    <div className="pt-8">
-                       <p className="font-handwriting text-2xl text-white/90 italic" style={{ fontFamily: "cursive" }}>
-                         I build products that feel like magic and work like clockwork
+                    <p className="lg:hidden text-xs font-mono text-blue-100 pt-1">NexDiscovery · Mar 2026 – Present</p>
+                    <div className="pt-5 lg:pt-8">
+                       <p className="font-handwriting text-xl md:text-2xl text-white/90 italic" style={{ fontFamily: "cursive" }}>
+                         I build software and the infrastructure that keeps it running.
                        </p>
                     </div>
 
                      {/* Side Notes */}
-                    <div className="hidden sm:block pt-4 text-[9px] text-blue-200/70 font-mono space-y-1 md:pl-4 md:border-l border-blue-500/30 flex flex-col items-center md:items-start">
-                       <p>• Service specification content load</p>
-                       <p>• Optimizing protocol interfaces</p>
-                       <p>• Domain initialization technical mainnet</p>
+                    <div className="hidden lg:block pt-4 text-[10px] text-blue-100 font-mono space-y-1 md:pl-4 md:border-l border-blue-500/30 flex flex-col items-center md:items-start">
+                       <p>• Cloud infrastructure & release engineering</p>
+                       <p>• Observability & systems reliability</p>
+                       <p>• Full-stack product development</p>
                     </div>
                  </div>
               </div>
@@ -99,7 +101,7 @@ export default function Home() {
 
            {/* Footer */}
            <div className="absolute hidden md:block -bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center z-[999999]">
-              <span className="text-xs font-mono text-white/50 tracking-widest">HOME PAGE LAYOUT - SCALE 1:1</span>
+              <span className="text-xs font-mono text-white/80 tracking-widest">HOME PAGE LAYOUT - SCALE 1:1</span>
            </div>
            
            {/* Left/Right external rulers */}
@@ -107,19 +109,19 @@ export default function Home() {
            <div className="absolute top-0 bottom-0 right-2 w-[1px] bg-white/20"></div>
 
            {/* Info Box - Bottom Left */}
-           <div className="absolute hidden sm:block bottom-8 left-12 text-[9px] text-blue-200 font-mono leading-tight">
-              <div className="font-bold text-white mb-1">WEB DEVELOPMENT DATA</div>
-              <div>• First website went live in 1991</div>
-              <div>• Over 50% of traffic is mobile-based</div>
-              <div>• JS is used by 98% of all websites</div>
-              <div>• Users form opinions in 0.05 seconds</div>
-              <div>• 40% abandon sites taking 3s+ to load</div>
+           <div className="absolute hidden lg:block bottom-8 left-12 text-[10px] text-blue-100 font-mono leading-tight">
+              <div className="font-bold text-white mb-1">ENGINEERING FOCUS</div>
+              <div>• AWS & Linux infrastructure</div>
+              <div>• Automated testing, scanning & deployment</div>
+              <div>• Monitoring & database recovery validation</div>
+              <div>• BSc Computer Science · 4.40/5.00</div>
+              <div>• Research: resilient cloud systems</div>
            </div>
 
         </div>
 
            {/* Social Media - Bottom Right */}
-           <div className="absolute -bottom-12 md:bottom-8 right-12 flex gap-4 pointer-events-auto">
+           <div className="absolute -bottom-12 lg:bottom-8 right-12 flex gap-4 pointer-events-auto">
               <a href="https://github.com/Marnin-A" target="_blank" rel="noopener noreferrer" className="text-blue-300 hover:text-white transition-colors">
                 <span className="sr-only">GitHub</span>
                 <Github/>
@@ -138,6 +140,34 @@ export default function Home() {
               </a>
            </div>
       </motion.div>
+      <a href="#selected-work" className="mt-16 lg:mt-0 lg:absolute lg:bottom-4 lg:left-1/2 lg:-translate-x-1/2 flex items-center gap-2 text-blue-100 text-xs font-mono hover:text-white focus-visible:outline-2 focus-visible:outline-white rounded px-2 py-1">
+        SELECTED WORK <ArrowDown size={16} />
+      </a>
     </div>
+    <section id="selected-work" aria-labelledby="selected-work-title" className="scroll-mt-8 min-h-[50vh] max-w-6xl mx-auto px-6 md:pl-32 md:pr-12 pt-12 pb-28 border-t border-blue-300/30">
+      <div className="flex items-end justify-between flex-wrap gap-4 mb-8">
+        <h2 id="selected-work-title" className="text-2xl md:text-4xl font-bold text-white tracking-widest uppercase">Selected work</h2>
+        <Link href="/projects" className="flex gap-2 items-center text-sm font-mono text-blue-100 hover:text-white">ALL PROJECTS <ArrowUpRight size={16} /></Link>
+      </div>
+      <div className="grid gap-4 md:grid-cols-2">
+        {caseStudies.map((study) => (
+          <Link key={study.slug} href={`/projects/${study.slug}`} className="group block focus-visible:outline-2 focus-visible:outline-white rounded-xl">
+            <BlueprintCard className="h-full">
+              <p className="text-blue-100 text-xs font-mono uppercase mb-2">{study.category}</p>
+              <h3 className="text-xl font-bold text-white flex justify-between gap-4">{study.title}<ArrowUpRight className="shrink-0" size={20} /></h3>
+              <p className="text-blue-100 text-sm leading-relaxed mt-3">{study.summary}</p>
+            </BlueprintCard>
+          </Link>
+        ))}
+        <Link href="/research" className="group block focus-visible:outline-2 focus-visible:outline-white rounded-xl">
+          <BlueprintCard className="h-full">
+            <p className="text-blue-100 text-xs font-mono uppercase mb-2">Research</p>
+            <h3 className="text-xl font-bold text-white flex justify-between gap-4">Host Configuration-Agnostic Task Scheduling<ArrowUpRight className="shrink-0" size={20} /></h3>
+            <p className="text-blue-100 text-sm leading-relaxed mt-3">Undergraduate research into resource allocation and energy efficiency across cloud and fog hosts.</p>
+          </BlueprintCard>
+        </Link>
+      </div>
+    </section>
+    </>
   );
 }
