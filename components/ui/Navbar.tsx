@@ -9,13 +9,14 @@ const ResumeModal = dynamic(() => import("./ResumeModal"), { ssr: false });
 
 export default function Navbar() {
 	const [isResumeOpen, setIsResumeOpen] = useState(false);
-	// Force local path for debugging
-	const resumeUrl = "/files/FullStack_Engineer_Marnin_Audu.pdf";
+	const resumeUrl = "/files/Marnin_Audu_Resume.pdf";
+	const resumeDriveUrl = "https://drive.google.com/file/d/1msN52XD_TL4mzl1LlSi5H-i9ja5C6cYu/view?usp=sharing";
 
 	return (
 		<>
 			<nav className="absolute top-0 right-0 p-6 z-40 flex justify-end w-full pointer-events-none">
 				<button
+					aria-label="View resume"
 					onClick={() => setIsResumeOpen(true)}
 					className="pointer-events-auto group flex items-center cursor-pointer gap-3 px-4 py-2 bg-blueprint-bg/10 border border-blue-400/30 rounded backdrop-blur-sm hover:bg-[#1e40af]/30 hover:border-blue-400/60 transition-all duration-300"
 				>
@@ -32,6 +33,7 @@ export default function Navbar() {
 				isOpen={isResumeOpen}
 				onClose={() => setIsResumeOpen(false)}
 				pdfUrl={resumeUrl}
+				driveUrl={resumeDriveUrl}
 			/>
 		</>
 	);

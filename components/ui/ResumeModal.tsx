@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { X, Download, ZoomIn, ZoomOut } from "lucide-react";
+import { X, Download, ZoomIn, ZoomOut, ExternalLink } from "lucide-react";
 import { Document, Page, pdfjs } from "react-pdf";
 import { useState, useEffect } from "react";
 import "react-pdf/dist/Page/AnnotationLayer.css";
@@ -14,9 +14,10 @@ interface ResumeModalProps {
   isOpen: boolean;
   onClose: () => void;
   pdfUrl: string;
+  driveUrl: string;
 }
 
-export default function ResumeModal({ isOpen, onClose, pdfUrl }: ResumeModalProps) {
+export default function ResumeModal({ isOpen, onClose, pdfUrl, driveUrl }: ResumeModalProps) {
   const [numPages, setNumPages] = useState<number>(0);
   const [pageNumber, setPageNumber] = useState<number>(1);
   const [scale, setScale] = useState(1.0);
@@ -60,7 +61,7 @@ export default function ResumeModal({ isOpen, onClose, pdfUrl }: ResumeModalProp
         className="relative w-full max-w-5xl bg-[#1e40af]/10 border border-blue-500/30 rounded-xl overflow-hidden flex flex-col max-h-[90vh]"
       >
         {/* Header (Blueprint Style) */}
-        <div className="flex items-center justify-between p-4 border-b border-blue-500/30 bg-[#0f172a]/80 backdrop-blur-md">
+        <div className="flex flex-wrap gap-2 items-center justify-between p-3 sm:p-4 border-b border-blue-500/30 bg-[#0f172a]/80 backdrop-blur-md">
           <div className="flex items-center gap-3">
              <div className="w-2 h-8 bg-blue-500 rounded-sm"></div>
              <div>
@@ -69,11 +70,12 @@ export default function ResumeModal({ isOpen, onClose, pdfUrl }: ResumeModalProp
              </div>
           </div>
           
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1 sm:gap-2">
             <button
               onClick={() => setScale(s => Math.min(s + 0.1, 2.0))}
               className="p-2 text-blue-300 hover:text-white hover:bg-white/10 rounded transition-colors"
               title="Zoom In"
+              aria-label="Zoom in"
             >
               <ZoomIn size={18} />
             </button>
@@ -81,11 +83,26 @@ export default function ResumeModal({ isOpen, onClose, pdfUrl }: ResumeModalProp
               onClick={() => setScale(s => Math.max(s - 0.1, 0.5))}
               className="p-2 text-blue-300 hover:text-white hover:bg-white/10 rounded transition-colors"
               title="Zoom Out"
+              aria-label="Zoom out"
             >
               <ZoomOut size={18} />
             </button>
             
-            <a 
+            <a
+              href={driveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Open in Google Drive"
+              aria-label="Open resume in Google Drive (new tab)"
+              className="p-2 text-blue-300 hover:text-white hover:bg-white/10 rounded transition-colors flex items-center gap-2 md:px-3 md:border md:border-blue-500/30"
+            >
+              <ExternalLink size={18} aria-hidden="true" />
+              <span className="hidden lg:inline text-xs font-bold">GOOGLE DRIVE</span>
+            </a>
+
+            <a
+              aria-label="Download resume PDF"
+              title="Download resume PDF"
               href={pdfUrl} 
               download 
               className="p-2 text-blue-300 hover:text-white hover:bg-white/10 rounded transition-colors flex items-center gap-2 md:px-4 md:bg-blue-600/20 md:border md:border-blue-500/30"
@@ -96,6 +113,7 @@ export default function ResumeModal({ isOpen, onClose, pdfUrl }: ResumeModalProp
             <div className="w-[1px] h-6 bg-blue-500/30 mx-2"></div>
             <button 
               onClick={onClose}
+              aria-label="Close resume viewer"
               className="p-2 text-red-300 hover:text-white hover:bg-red-500/20 rounded transition-colors"
             >
               <X size={20} />
