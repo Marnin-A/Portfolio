@@ -24,11 +24,11 @@ export default function ExperienceCard({ experience, index }: ExperienceCardProp
       initial={{ opacity: 0, x: 20 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ delay: index * 0.1 + 0.3 }}
-      className="relative"
+      className="relative h-full"
     >
       {/* Connector Line (Horizontal Trace) */}
 
-      <BlueprintCard className="w-full max-w-xl group-hover:bg-[#1e40af]/30 mx-auto">
+      <BlueprintCard className="w-full h-full group-hover:bg-[#1e40af]/30">
         <div className="flex items-start gap-4">
           <div className="border border-blue-500/30 overflow-hidden rounded-lg bg-blue-900/40 shrinking-0">
             <Image src={experience.icon} alt={experience.company} className="text-blue-300 w-6 h-6 md:w-8 md:h-8" height={24} width={24}/>

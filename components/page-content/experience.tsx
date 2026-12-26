@@ -1,4 +1,4 @@
-"use client"
+"use client";
 import { motion } from "framer-motion";
 import BlueprintCard from "@/components/ui/BlueprintCard";
 import ExperienceCard from "@/components/sections/ExperienceCard";
@@ -6,9 +6,11 @@ import { experiences } from "@/lib/data";
 import { GraduationCap } from "lucide-react";
 
 export default function ExperienceContent() {
-    return (
-        <div className="min-h-screen py-8 md:py-16 overflow-hidden pl-4 md:pl-32 pr-4 md:pr-12 last:pb-24">
-      <motion.div
+  const [current, ...previous] = experiences;
+
+  return (
+    <div className="min-h-screen pt-24 pb-28 px-4 md:pl-32 md:pr-12 max-w-[90rem] mx-auto">
+      <motion.header
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         className="mb-8 md:mb-12 border-b border-blue-500/30 pb-4"
@@ -22,58 +24,37 @@ export default function ExperienceContent() {
             SCALE 1:1 REV A
           </div>
         </div>
-      </motion.div>
+      </motion.header>
 
-      <div className="flex flex-col xl:flex-row gap-8 md:gap-12 relative">
-        {/* Main "Bus" Line for visual connection */}
-         <div className="hidden xl:block absolute left-[30%] top-20 bottom-0 w-[2px] bg-blue-500/20"></div>
-
-        {/* Left Column: Education */}
-        <div className="xl:w-1/3 space-y-8 relative z-10">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.2 }}
-          >
-            <div className="text-sm font-mono text-blue-300 text-center mb-2 uppercase tracking-wider">Education</div>
-            <BlueprintCard className="min-h-[200px] flex flex-col justify-center items-center text-center p-8 bg-blue-900/20">
-               <div className="mb-4 p-4 w-max mx-auto rounded-full bg-blue-500/10 border border-blue-400/30">
-                 <GraduationCap size={40} className="text-blue-300" />
-               </div>
-               <h3 className="text-xl font-bold text-white mb-2 max-w-[250px]">
-                 AIR FORCE INSTITUTE OF TECHNOLOGY KADUNA
-               </h3>
-               <div className="text-blue-200 font-mono text-sm mb-1">
-                 BSc COMPUTER SCIENCE
-               </div>
-               <div className="text-blue-100 font-mono text-xs">
-                 (2021-2024) • CGPA: 4.40/5.00
-               </div>
-            </BlueprintCard>
-            
-            {/* Connector to Main Bus */}
-            <div className="hidden xl:block absolute top-[150px] right-0 w-[calc(100%-350px)] h-[2px] bg-blue-500/30"></div>
-          </motion.div>
+      <section aria-labelledby="professional-experience" className="mb-12">
+        <h2 id="professional-experience" className="text-sm font-mono text-blue-100 tracking-widest uppercase mb-4">
+          Professional experience
+        </h2>
+        <div className="space-y-6">
+          <ExperienceCard experience={current} index={0} />
+          <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+            {previous.map((exp, index) => (
+              <ExperienceCard key={exp.id} experience={exp} index={index + 1} />
+            ))}
+          </div>
         </div>
+      </section>
 
-        {/* Right Column: Professional Experience */}
-        <div className="w-full xl:w-2/3 space-y-12 relative">
-           {/* Section Label */}
-            <div className=" text-blue-300 text-center text-sm font-mono tracking-[0.5em] whitespace-nowrap hidden xl:block origin-center">
-               PROFESSIONAL EXPERIENCE
+      <section aria-labelledby="education" className="mb-6">
+        <h2 id="education" className="text-sm font-mono text-blue-100 tracking-widest uppercase mb-4">Education</h2>
+        <BlueprintCard className="bg-blue-900/20">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+            <div className="p-4 rounded-full bg-blue-500/10 border border-blue-400/30 shrink-0">
+              <GraduationCap size={32} className="text-blue-200" aria-hidden="true" />
             </div>
-            
-            <div className="text-blue-300 text-sm font-mono tracking-[0.2em] uppercase mb-4 xl:hidden">
-                Professional Experience
+            <div>
+              <h3 className="text-lg md:text-xl font-bold text-white">AIR FORCE INSTITUTE OF TECHNOLOGY, KADUNA</h3>
+              <p className="text-blue-100 font-mono text-sm mt-1">BSc COMPUTER SCIENCE</p>
+              <p className="text-blue-100 font-mono text-xs mt-1">2021–2024 · CGPA: 4.40/5.00</p>
             </div>
-
-            <div className="space-y-6 md:pl-8 border-l border-blue-500/20 xl:border-none">
-             {experiences.map((exp, index) => (
-               <ExperienceCard key={exp.id} experience={exp} index={index} />
-             ))}
-           </div>
-        </div>
-      </div>
+          </div>
+        </BlueprintCard>
+      </section>
     </div>
-    );
+  );
 }
