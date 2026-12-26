@@ -109,14 +109,29 @@ export default function Home() {
            <div className="absolute top-0 bottom-0 right-2 w-[1px] bg-white/20"></div>
 
            {/* Info Box - Bottom Left */}
-           <div className="absolute hidden lg:block bottom-8 left-12 text-[10px] text-blue-100 font-mono leading-tight">
-              <div className="font-bold text-white mb-1">ENGINEERING FOCUS</div>
-              <div>• AWS & Linux infrastructure</div>
-              <div>• Automated testing, scanning & deployment</div>
-              <div>• Monitoring & database recovery validation</div>
-              <div>• BSc Computer Science · 4.40/5.00</div>
-              <div>• Research: resilient cloud systems</div>
-           </div>
+           <section
+             aria-labelledby="engineering-focus"
+             className="absolute hidden lg:block bottom-8 left-12 font-mono text-[10px] leading-tight text-blue-100"
+           >
+              <h2 id="engineering-focus" className="font-bold text-white mb-1">ENGINEERING FOCUS</h2>
+              <ul role="list">
+                {[
+                  "AWS & Linux infrastructure",
+                  "Automated testing, scanning & deployment",
+                  "Monitoring & database recovery validation",
+                  "BSc Computer Science · 4.40/5.00",
+                  "Research: resilient cloud systems",
+                ].map((focus) => (
+                  <li
+                    key={focus}
+                    tabIndex={0}
+                    className="flex h-[18px] w-fit cursor-zoom-in items-center rounded-sm leading-none motion-safe:transition-[font-size,color] duration-150 hover:text-base hover:text-white focus-visible:text-base focus-visible:text-white focus-visible:outline-1 focus-visible:outline-white"
+                  >
+                    • {focus}
+                  </li>
+                ))}
+              </ul>
+           </section>
 
         </div>
 
